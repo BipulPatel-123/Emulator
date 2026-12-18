@@ -63,3 +63,8 @@ test("patient cannot perform prescribe",()=>{
   assert.throws(()=>act(s,user("patient"),"prescribe",inputs["prescribe"]),{status:403})
 })
 
+test("receptionist cannot perform prescribe",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("receptionist"),"prescribe",inputs["prescribe"]),{status:403})
+})
+
