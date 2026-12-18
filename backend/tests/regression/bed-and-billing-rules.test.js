@@ -32,3 +32,11 @@ test("payment cannot settle another patient's bill",()=>{
   assert.throws(()=>act(s,patient,'pay',inputs.pay),{status:403})
 })
 
+test("patient can settle their own bill exactly once",()=>{
+ const {s,other,inputs,bill}=scenario()
+  act(s,other,'pay',inputs.pay)
+  assert.equal(bill.paid,true)
+  assert.equal(s.payments[0].amount,bill.amount)
+  assert.throws(()=>act(s,other,'pay',inputs.pay),{status:409})
+})
+
