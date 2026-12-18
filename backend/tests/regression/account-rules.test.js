@@ -18,3 +18,8 @@ test("registration rejects short passwords",()=>{
   assert.throws(()=>act(s,null,'register',{name:'New',email:'abc@example.test',password:'short'}),{status:400})
 })
 
+test("admin cannot disable the currently signed-in account",()=>{
+ const {s,user}=scenario()
+  assert.throws(()=>act(s,user('admin'),'toggle',{id:user('admin').id}),{status:403})
+})
+
