@@ -78,3 +78,8 @@ test("pharmacist cannot perform admit",()=>{
   assert.throws(()=>act(s,user("pharmacist"),"admit",inputs["admit"]),{status:403})
 })
 
+test("lab cannot perform admit",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("lab"),"admit",inputs["admit"]),{status:403})
+})
+
