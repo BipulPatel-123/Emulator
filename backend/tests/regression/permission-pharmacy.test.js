@@ -28,3 +28,8 @@ test("doctor cannot perform remove",()=>{
   assert.throws(()=>act(s,user("doctor"),"remove",inputs["remove"]),{status:403})
 })
 
+test("patient cannot perform remove",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("patient"),"remove",inputs["remove"]),{status:403})
+})
+
