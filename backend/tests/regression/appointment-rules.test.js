@@ -69,3 +69,11 @@ test("patient cannot assign queue priority",()=>{
   assert.throws(()=>act(s,patient,'status',{id:appointment.id,status:'Priority'}),{status:403})
 })
 
+test("reception can toggle manual queue priority",()=>{
+ const {s,user,appointment}=scenario()
+  act(s,user('receptionist'),'status',{id:appointment.id,status:'Priority'})
+  assert.equal(appointment.priority,true)
+  act(s,user('receptionist'),'status',{id:appointment.id,status:'Priority'})
+  assert.equal(appointment.priority,false)
+})
+
