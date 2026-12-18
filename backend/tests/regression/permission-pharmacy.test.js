@@ -18,3 +18,8 @@ test("receptionist cannot perform medicine",()=>{
   assert.throws(()=>act(s,user("receptionist"),"medicine",inputs["medicine"]),{status:403})
 })
 
+test("lab cannot perform medicine",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("lab"),"medicine",inputs["medicine"]),{status:403})
+})
+
