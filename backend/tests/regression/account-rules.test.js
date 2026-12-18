@@ -13,3 +13,8 @@ test("new registration requires a valid email",()=>{
   assert.throws(()=>act(s,null,'register',{name:'New',email:'not-an-email',password:'Demo@2026'}),{status:400})
 })
 
+test("registration rejects short passwords",()=>{
+ const {s}=scenario()
+  assert.throws(()=>act(s,null,'register',{name:'New',email:'abc@example.test',password:'short'}),{status:400})
+})
+
