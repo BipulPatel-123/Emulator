@@ -8,3 +8,8 @@ test("already reserved bed cannot be assigned to another patient",()=>{
   assert.throws(()=>act(s,user('receptionist'),'admit',{id:admission.bed,patient:other.id}),{status:409})
 })
 
+test("patient with active admission cannot reserve a second bed",()=>{
+ const {s,user,patient}=scenario()
+  assert.throws(()=>act(s,user('receptionist'),'reserve',{id:s.beds[1].id,patient:patient.id}),{status:409})
+})
+
