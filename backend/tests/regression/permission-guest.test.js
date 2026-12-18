@@ -73,3 +73,8 @@ test("guest cannot perform record",()=>{
   assert.throws(()=>act(s,null,"record",inputs["record"]),{status:401})
 })
 
+test("guest cannot perform prescribe",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"prescribe",inputs["prescribe"]),{status:401})
+})
+
