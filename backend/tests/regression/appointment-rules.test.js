@@ -18,3 +18,8 @@ test("doctor cannot move another doctor's appointment",()=>{
   assert.throws(()=>act(s,user('doctor2'),'move',inputs.move),{status:403})
 })
 
+test("booking cannot occupy an existing doctor's slot",()=>{
+ const {s,other,doctor,appointment}=scenario()
+  assert.throws(()=>act(s,other,'book',{doctor:doctor.id,slot:appointment.slot}),{status:409})
+})
+
