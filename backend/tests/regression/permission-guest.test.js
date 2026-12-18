@@ -98,3 +98,8 @@ test("guest cannot perform medicine",()=>{
   assert.throws(()=>act(s,null,"medicine",inputs["medicine"]),{status:401})
 })
 
+test("guest cannot perform remove",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"remove",inputs["remove"]),{status:401})
+})
+
