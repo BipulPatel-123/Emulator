@@ -8,3 +8,8 @@ test("doctor cannot perform create",()=>{
   assert.throws(()=>act(s,user("doctor"),"create",inputs["create"]),{status:403})
 })
 
+test("patient cannot perform create",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("patient"),"create",inputs["create"]),{status:403})
+})
+
