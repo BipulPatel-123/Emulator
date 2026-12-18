@@ -108,3 +108,8 @@ test("doctor cannot perform discharge",()=>{
   assert.throws(()=>act(s,user("doctor"),"discharge",inputs["discharge"]),{status:403})
 })
 
+test("patient cannot perform discharge",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("patient"),"discharge",inputs["discharge"]),{status:403})
+})
+
