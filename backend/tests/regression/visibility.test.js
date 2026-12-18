@@ -56,3 +56,9 @@ test("lab role cannot see private consultation notes",()=>{
   assert.equal(view(s,user('lab')).records.length,0)
 })
 
+test("disabled physician disappears from public directory",()=>{
+ const {s,user,doctor}=scenario()
+  act(s,user('admin'),'toggle',{id:doctor.id})
+  assert.ok(!view(s,null).doctors.some(x=>x.user===doctor.id))
+})
+
