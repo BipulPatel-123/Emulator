@@ -27,3 +27,8 @@ test("discharged bed can be reused",()=>{
   assert.equal(s.admissions.filter(a=>a.active).length,1)
 })
 
+test("payment cannot settle another patient's bill",()=>{
+ const {s,patient,inputs}=scenario()
+  assert.throws(()=>act(s,patient,'pay',inputs.pay),{status:403})
+})
+
