@@ -83,3 +83,8 @@ test("admin cannot perform request",()=>{
   assert.throws(()=>act(s,user("admin"),"request",inputs["request"]),{status:403})
 })
 
+test("patient cannot perform request",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("patient"),"request",inputs["request"]),{status:403})
+})
+
