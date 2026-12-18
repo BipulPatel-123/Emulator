@@ -18,3 +18,8 @@ test("pharmacist cannot perform move",()=>{
   assert.throws(()=>act(s,user("pharmacist"),"move",inputs["move"]),{status:403})
 })
 
+test("lab cannot perform move",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("lab"),"move",inputs["move"]),{status:403})
+})
+
