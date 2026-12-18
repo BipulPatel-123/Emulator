@@ -13,3 +13,10 @@ test("patient with active admission cannot reserve a second bed",()=>{
   assert.throws(()=>act(s,user('receptionist'),'reserve',{id:s.beds[1].id,patient:patient.id}),{status:409})
 })
 
+test("reception can confirm a reservation",()=>{
+ const {s,user,admission,inputs}=scenario()
+  act(s,user('receptionist'),'confirm',inputs.confirm)
+  assert.equal(admission.status,'Admitted')
+  assert.equal(admission.active,true)
+})
+
