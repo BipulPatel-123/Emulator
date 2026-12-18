@@ -23,3 +23,8 @@ test("pharmacist cannot perform toggle",()=>{
   assert.throws(()=>act(s,user("pharmacist"),"toggle",inputs["toggle"]),{status:403})
 })
 
+test("lab cannot perform toggle",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("lab"),"toggle",inputs["toggle"]),{status:403})
+})
+
