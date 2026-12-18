@@ -82,3 +82,10 @@ test("only a doctor may complete an accepted consultation",()=>{
   assert.throws(()=>act(s,user('admin'),'status',{id:appointment.id,status:'Complete'}),{status:403})
 })
 
+test("doctor completion closes the appointment",()=>{
+ const {s,doctor,appointment}=scenario()
+  act(s,doctor,'status',{id:appointment.id,status:'Complete'})
+  assert.equal(appointment.active,false)
+  assert.equal(appointment.status,'Complete')
+})
+
