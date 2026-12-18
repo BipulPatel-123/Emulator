@@ -8,3 +8,10 @@ test("unrelated doctor cannot verify a report",()=>{
   assert.throws(()=>act(s,user('doctor2'),'review',inputs.review),{status:403})
 })
 
+test("reviewed report is available to its patient",()=>{
+ const {s,doctor,patient,inputs,report}=scenario()
+  act(s,doctor,'review',inputs.review)
+  assert.equal(report.status,'Reviewed')
+  assert.equal(view(s,patient).reports[0].summary,inputs.review.text)
+})
+
