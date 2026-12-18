@@ -38,3 +38,8 @@ test("receptionist cannot perform progress",()=>{
   assert.throws(()=>act(s,user("receptionist"),"progress",inputs["progress"]),{status:403})
 })
 
+test("pharmacist cannot perform progress",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("pharmacist"),"progress",inputs["progress"]),{status:403})
+})
+
