@@ -93,3 +93,8 @@ test("patient cannot perform confirm",()=>{
   assert.throws(()=>act(s,user("patient"),"confirm",inputs["confirm"]),{status:403})
 })
 
+test("pharmacist cannot perform confirm",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("pharmacist"),"confirm",inputs["confirm"]),{status:403})
+})
+
