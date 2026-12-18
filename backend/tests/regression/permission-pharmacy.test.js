@@ -73,3 +73,8 @@ test("patient cannot perform supplier",()=>{
   assert.throws(()=>act(s,user("patient"),"supplier",inputs["supplier"]),{status:403})
 })
 
+test("receptionist cannot perform supplier",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("receptionist"),"supplier",inputs["supplier"]),{status:403})
+})
+
