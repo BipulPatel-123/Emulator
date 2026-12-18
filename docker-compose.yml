@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mongo:8
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes: ["data:/data/db"]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'try { rs.status().ok } catch(e) { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"db:27017\"}]}).ok }'"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+  ai:
+    build: ./ai-service
+  web:
+    build: .
+    env_file: .env
+    ports: ["127.0.0.1:4173:4173"]
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_started
+volumes:
+  data:

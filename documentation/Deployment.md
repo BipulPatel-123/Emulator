@@ -1,0 +1,11 @@
+# Private demonstration deployment plan
+
+Prefer one origin for UI, API and Socket.IO. No live infrastructure is included.
+
+1. Create a private GitHub repository, inspect git status, exclude databases and credentials, then add the repository as origin and push the reviewed branch. Generate and review dependency lockfiles in a connected environment first.
+2. Create an isolated MongoDB Atlas database with replica-set transaction support. Restrict access to the service network and a dedicated database account. Configure encrypted snapshots, daily retention and a monthly restore drill on an isolated database. For the desktop demo stop the process and copy the SQLite file to an access-controlled backup. Test restoration using a separate DB path.
+3. Build ai-service/Dockerfile as a private Render service with ai-service as the build context. Set its port to 8000. Keep its endpoints internal. Never send real data.
+4. Build the root Dockerfile as a separate private web service. Use the platform port, HTTPS, the exact external ORIGIN without a trailing slash, FULL=1, a strong JWT_SECRET, MONGO_URI and the private AI_URL. Configure SMTP_URL and MAIL_FROM. Set DEMO_MAIL=0 and SEED=0 for any shared environment. For a fresh unseeded database provision staff and departments in a restricted staging environment before opening access. Seeded credentials must never be internet accessible. Use a private access gateway and test with synthetic data.
+5. If required, set CLOUDINARY_URL for a dedicated test account that allows authenticated PDFs. Verify private upload, signed retrieval and denial without authentication before use. Leaving it empty stores files in the database. Enforce HTTPS at the ingress.
+6. Optional Vercel split hosting requires frontend as the project root, npm run build and dist output. Route /api through a same-origin reverse proxy to the web service, preserve cookies and set ORIGIN accordingly. Socket.IO requires a WebSocket-capable ingress or explicit polling configuration. This split topology is untested. Prefer the combined container for this demo.
+7. Verify login, cross-user denial, conflict tests, mail, file isolation and restore procedures in staging. Replace the whole-store transaction strategy with scoped repositories, add document scanning and complete a professional privacy and security review before considering real use.
