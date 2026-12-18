@@ -38,3 +38,8 @@ test("receptionist cannot perform remove",()=>{
   assert.throws(()=>act(s,user("receptionist"),"remove",inputs["remove"]),{status:403})
 })
 
+test("lab cannot perform remove",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("lab"),"remove",inputs["remove"]),{status:403})
+})
+
