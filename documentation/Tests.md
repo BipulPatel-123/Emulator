@@ -4,7 +4,7 @@ Executed on Windows with Node 24.14.1. Run from the root.
 
 | Command | Observed result |
 |---|---|
-| cd backend and run node --test | 5 tests passed, 0 failures |
+| cd backend and run node --test | 199 tests passed, 0 failures |
 | node backend/tests/browser.mjs | Edge reported 51 dashboard navigation checks at 390 px and 51 at 1366 px |
 | node --check frontend/src/app.js | Parsed |
 | node --check backend/server.js | Parsed |
@@ -16,3 +16,5 @@ The browser test copies source into an isolated temporary directory, signs in th
 
 Unverified here: npm installation and React/Vite compilation, Express/JWT, MongoDB transactions, Docker Compose, FastAPI runtime and model metrics, SMTP, Cloudinary, Socket.IO, QR rendering, cloud hosting, load tests and clinical security. npm registry lookup failed with ENOTFOUND. Docker and MongoDB executables and FastAPI were unavailable. No synthetic accuracy result is claimed.
 Additional tests verify a disk-backed restart, single-use password recovery, expiry, rescheduling, cancellation, slot reuse and report redaction.
+
+The regression suites add 194 checks for role-specific authorization, unauthenticated requests, appointment rules, private record visibility, laboratory review, bed assignment, billing, pharmacy inventory and account validation. All use synthetic data and the local SQLite runtime.
