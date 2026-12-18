@@ -93,3 +93,8 @@ test("receptionist cannot perform room",()=>{
   assert.throws(()=>act(s,user("receptionist"),"room",inputs["room"]),{status:403})
 })
 
+test("pharmacist cannot perform room",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("pharmacist"),"room",inputs["room"]),{status:403})
+})
+
