@@ -28,3 +28,8 @@ test("report ready for review cannot be advanced again by lab",()=>{
   assert.throws(()=>act(s,user('lab'),'progress',inputs.progress),{status:409})
 })
 
+test("laboratory test cannot have a zero price",()=>{
+ const {s,user}=scenario()
+  assert.throws(()=>act(s,user('lab'),'test',{name:'Demo test',amount:'0'}),{status:400})
+})
+
