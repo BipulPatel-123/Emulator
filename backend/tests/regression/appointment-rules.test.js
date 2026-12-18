@@ -57,3 +57,10 @@ test("rescheduling preserves the token and requests confirmation",()=>{
   assert.equal(appointment.status,'Requested')
 })
 
+test("cancelling releases the slot for another patient",()=>{
+ const {s,patient,other,doctor,appointment}=scenario()
+  act(s,patient,'status',{id:appointment.id,status:'Cancelled'})
+  act(s,other,'book',{doctor:doctor.id,slot:appointment.slot})
+  assert.equal(s.appointments.filter(a=>a.active).length,1)
+})
+
