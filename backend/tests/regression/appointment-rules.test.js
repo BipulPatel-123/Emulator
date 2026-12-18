@@ -13,3 +13,8 @@ test("patient cannot accept their own appointment",()=>{
   assert.throws(()=>act(s,user('patient'),'status',{id:appointment.id,status:'Accepted'}),{status:403})
 })
 
+test("doctor cannot move another doctor's appointment",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user('doctor2'),'move',inputs.move),{status:403})
+})
+
