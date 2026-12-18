@@ -30,3 +30,10 @@ test("patients cannot read unreviewed report text",()=>{
   assert.equal(view(s,patient).reports.length,0)
 })
 
+test("doctor state excludes raw private PDF bytes",()=>{
+ const {s,doctor}=scenario()
+  const r=view(s,doctor).reports[0]
+  assert.ok(!Object.hasOwn(r,'data'))
+  assert.ok(!Object.hasOwn(r,'file'))
+})
+
