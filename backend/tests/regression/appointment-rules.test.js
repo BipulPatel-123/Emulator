@@ -77,3 +77,8 @@ test("reception can toggle manual queue priority",()=>{
   assert.equal(appointment.priority,false)
 })
 
+test("only a doctor may complete an accepted consultation",()=>{
+ const {s,user,appointment}=scenario()
+  assert.throws(()=>act(s,user('admin'),'status',{id:appointment.id,status:'Complete'}),{status:403})
+})
+
