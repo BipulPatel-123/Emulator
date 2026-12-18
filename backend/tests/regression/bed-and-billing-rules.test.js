@@ -20,3 +20,10 @@ test("reception can confirm a reservation",()=>{
   assert.equal(admission.active,true)
 })
 
+test("discharged bed can be reused",()=>{
+ const {s,user,admission,other,inputs}=scenario()
+  act(s,user('receptionist'),'discharge',inputs.discharge)
+  act(s,user('receptionist'),'admit',{id:admission.bed,patient:other.id})
+  assert.equal(s.admissions.filter(a=>a.active).length,1)
+})
+
