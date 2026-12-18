@@ -8,3 +8,8 @@ test("registration rejects case-insensitive duplicate email",()=>{
   assert.throws(()=>act(s,null,'register',{name:'New',email:'PATIENT@demo.test',password:'Demo@2026'}),{status:409})
 })
 
+test("new registration requires a valid email",()=>{
+ const {s}=scenario()
+  assert.throws(()=>act(s,null,'register',{name:'New',email:'not-an-email',password:'Demo@2026'}),{status:400})
+})
+
