@@ -33,3 +33,8 @@ test("doctor cannot create a follow-up without patient history",()=>{
   assert.throws(()=>act(s,doctor,'book',inputs.book),{status:403})
 })
 
+test("booking rejects invalid quarter-hour boundaries",()=>{
+ const {s,other,inputs}=scenario()
+  assert.throws(()=>act(s,other,'book',{...inputs.book,slot:'2099-01-01T11:07'}),{status:400})
+})
+
