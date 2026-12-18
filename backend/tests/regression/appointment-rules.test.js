@@ -89,3 +89,9 @@ test("doctor completion closes the appointment",()=>{
   assert.equal(appointment.status,'Complete')
 })
 
+test("doctor cannot record consultation after appointment completion",()=>{
+ const {s,doctor,appointment,inputs}=scenario()
+  act(s,doctor,'status',{id:appointment.id,status:'Complete'})
+  assert.throws(()=>act(s,doctor,'record',inputs.record),{status:403})
+})
+
