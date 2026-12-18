@@ -19,3 +19,13 @@ test("medicine creation rejects negative stock",()=>{
   assert.throws(()=>act(s,user('pharmacist'),'medicine',{...inputs.medicine,stock:'-1'}),{status:400})
 })
 
+test("sale creates stock transaction and invoice",()=>{
+ const {s,user,medicine,inputs,patient}=scenario()
+  const count=s.bills.length,stock=medicine.stock
+  act(s,user('pharmacist'),'sell',inputs.sell)
+  assert.equal(medicine.stock,stock-1)
+  assert.equal(s.transactions.at(-1).delta,-1)
+  assert.equal(s.bills.length,count+1)
+  assert.equal(s.bills.at(-1).patient,patient.id)
+})
+
