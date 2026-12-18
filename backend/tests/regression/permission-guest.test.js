@@ -28,3 +28,8 @@ test("guest cannot perform bed",()=>{
   assert.throws(()=>act(s,null,"bed",inputs["bed"]),{status:401})
 })
 
+test("guest cannot perform create",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"create",inputs["create"]),{status:401})
+})
+
