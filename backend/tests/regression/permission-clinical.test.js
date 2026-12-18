@@ -78,3 +78,8 @@ test("lab cannot perform prescribe",()=>{
   assert.throws(()=>act(s,user("lab"),"prescribe",inputs["prescribe"]),{status:403})
 })
 
+test("admin cannot perform request",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("admin"),"request",inputs["request"]),{status:403})
+})
+
