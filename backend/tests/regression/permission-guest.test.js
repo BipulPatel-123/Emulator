@@ -143,3 +143,8 @@ test("guest cannot perform profile",()=>{
   assert.throws(()=>act(s,null,"profile",inputs["profile"]),{status:401})
 })
 
+test("guest cannot perform pay",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"pay",inputs["pay"]),{status:401})
+})
+
