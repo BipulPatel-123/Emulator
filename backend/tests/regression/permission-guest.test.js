@@ -88,3 +88,8 @@ test("guest cannot perform draft",()=>{
   assert.throws(()=>act(s,null,"draft",inputs["draft"]),{status:401})
 })
 
+test("guest cannot perform review",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"review",inputs["review"]),{status:401})
+})
+
