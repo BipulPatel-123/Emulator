@@ -83,3 +83,8 @@ test("guest cannot perform request",()=>{
   assert.throws(()=>act(s,null,"request",inputs["request"]),{status:401})
 })
 
+test("guest cannot perform draft",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"draft",inputs["draft"]),{status:401})
+})
+
