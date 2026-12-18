@@ -1,0 +1,10 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {act,view} from '../../services/domain.js'
+import {scenario} from '../fixtures/scenario.js'
+
+test("admin cannot perform hours",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("admin"),"hours",inputs["hours"]),{status:403})
+})
+
