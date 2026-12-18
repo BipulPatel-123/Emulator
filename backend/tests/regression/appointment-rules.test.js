@@ -48,3 +48,12 @@ test("booking rejects a slot outside consultation hours",()=>{
   assert.throws(()=>act(s,other,'book',{...inputs.book,slot:'2099-01-01T18:00'}),{status:400})
 })
 
+test("rescheduling preserves the token and requests confirmation",()=>{
+ const {s,patient,appointment,inputs}=scenario()
+  const token=appointment.token
+  act(s,patient,'move',inputs.move)
+  assert.equal(appointment.token,token)
+  assert.equal(appointment.slot,inputs.move.slot)
+  assert.equal(appointment.status,'Requested')
+})
+
