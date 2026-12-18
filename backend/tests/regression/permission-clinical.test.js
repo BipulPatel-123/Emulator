@@ -113,3 +113,8 @@ test("patient cannot perform draft",()=>{
   assert.throws(()=>act(s,user("patient"),"draft",inputs["draft"]),{status:403})
 })
 
+test("receptionist cannot perform draft",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("receptionist"),"draft",inputs["draft"]),{status:403})
+})
+
