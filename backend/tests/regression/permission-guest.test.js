@@ -18,3 +18,8 @@ test("guest cannot perform announce",()=>{
   assert.throws(()=>act(s,null,"announce",inputs["announce"]),{status:401})
 })
 
+test("guest cannot perform room",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"room",inputs["room"]),{status:401})
+})
+
