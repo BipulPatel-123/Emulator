@@ -53,3 +53,8 @@ test("guest cannot perform confirm",()=>{
   assert.throws(()=>act(s,null,"confirm",inputs["confirm"]),{status:401})
 })
 
+test("guest cannot perform discharge",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"discharge",inputs["discharge"]),{status:401})
+})
+
