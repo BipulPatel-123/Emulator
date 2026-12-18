@@ -62,3 +62,9 @@ test("disabled physician disappears from public directory",()=>{
   assert.ok(!view(s,null).doctors.some(x=>x.user===doctor.id))
 })
 
+test("state projection never exposes password hashes",()=>{
+ const {s,user}=scenario()
+  const users=view(s,user('admin')).users
+  for(const u of users){assert.ok(!Object.hasOwn(u,'hash'));assert.ok(!Object.hasOwn(u,'session'));assert.ok(!Object.hasOwn(u,'code'))}
+})
+
