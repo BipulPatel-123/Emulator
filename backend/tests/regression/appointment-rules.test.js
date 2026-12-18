@@ -23,3 +23,8 @@ test("booking cannot occupy an existing doctor's slot",()=>{
   assert.throws(()=>act(s,other,'book',{doctor:doctor.id,slot:appointment.slot}),{status:409})
 })
 
+test("patient cannot book two doctors in the same slot",()=>{
+ const {s,patient,user,appointment}=scenario()
+  assert.throws(()=>act(s,patient,'book',{doctor:user('doctor2').id,slot:appointment.slot}),{status:409})
+})
+
