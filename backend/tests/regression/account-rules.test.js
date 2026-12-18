@@ -29,3 +29,8 @@ test("reception-created account stays patient even when body requests admin",()=
   assert.equal(s.users.find(u=>u.email===inputs.create.email).role,'patient')
 })
 
+test("login rejects wrong password",()=>{
+ const {s}=scenario()
+  assert.throws(()=>act(s,null,'login',{email:'patient@demo.test',password:'Wrong@2026'}),{status:401})
+})
+
