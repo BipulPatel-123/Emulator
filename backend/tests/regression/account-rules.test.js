@@ -34,3 +34,9 @@ test("login rejects wrong password",()=>{
   assert.throws(()=>act(s,null,'login',{email:'patient@demo.test',password:'Wrong@2026'}),{status:401})
 })
 
+test("disabled account cannot log in",()=>{
+ const {s,user,patient}=scenario()
+  act(s,user('admin'),'toggle',{id:patient.id})
+  assert.throws(()=>act(s,null,'login',{email:patient.email,password:'Demo@2026'}),{status:401})
+})
+
