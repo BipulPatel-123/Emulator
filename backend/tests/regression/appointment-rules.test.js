@@ -38,3 +38,8 @@ test("booking rejects invalid quarter-hour boundaries",()=>{
   assert.throws(()=>act(s,other,'book',{...inputs.book,slot:'2099-01-01T11:07'}),{status:400})
 })
 
+test("booking rejects an elapsed slot",()=>{
+ const {s,other,inputs}=scenario()
+  assert.throws(()=>act(s,other,'book',{...inputs.book,slot:'2000-01-01T11:00'}),{status:400})
+})
+
