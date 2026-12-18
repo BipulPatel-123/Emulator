@@ -8,3 +8,8 @@ test("guest cannot perform toggle",()=>{
   assert.throws(()=>act(s,null,"toggle",inputs["toggle"]),{status:401})
 })
 
+test("guest cannot perform department",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"department",inputs["department"]),{status:401})
+})
+
