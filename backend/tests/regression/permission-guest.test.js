@@ -43,3 +43,8 @@ test("guest cannot perform reserve",()=>{
   assert.throws(()=>act(s,null,"reserve",inputs["reserve"]),{status:401})
 })
 
+test("guest cannot perform admit",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"admit",inputs["admit"]),{status:401})
+})
+
