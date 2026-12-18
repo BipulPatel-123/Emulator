@@ -8,3 +8,9 @@ test("pharmacy refuses sale beyond available stock",()=>{
   assert.throws(()=>act(s,user('pharmacist'),'sell',{...inputs.sell,qty:String(medicine.stock+1)}),{status:409})
 })
 
+test("expired inventory cannot be sold",()=>{
+ const {s,user,medicine,inputs}=scenario()
+  medicine.expiry='2000-01-01'
+  assert.throws(()=>act(s,user('pharmacist'),'sell',inputs.sell),{status:409})
+})
+
