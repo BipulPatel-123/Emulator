@@ -10,3 +10,8 @@ test("public state excludes identity and clinical collections",()=>{
   assert.equal(v.capacity,12)
 })
 
+test("patient view omits another patient's invoices",()=>{
+ const {s,patient,bill}=scenario()
+  assert.ok(!view(s,patient).bills.some(b=>b.id===bill.id))
+})
+
