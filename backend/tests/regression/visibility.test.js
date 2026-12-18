@@ -44,3 +44,10 @@ test("admin view hides clinical report transcription",()=>{
   assert.equal(r.summary,undefined)
 })
 
+test("pharmacist can see prescription but not consultation notes",()=>{
+ const {s,user}=scenario()
+  const v=view(s,user('pharmacist'))
+  assert.equal(v.prescriptions.length,1)
+  assert.equal(v.records.length,0)
+})
+
