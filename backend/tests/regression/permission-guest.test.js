@@ -108,3 +108,8 @@ test("guest cannot perform sell",()=>{
   assert.throws(()=>act(s,null,"sell",inputs["sell"]),{status:401})
 })
 
+test("guest cannot perform supplier",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"supplier",inputs["supplier"]),{status:401})
+})
+
