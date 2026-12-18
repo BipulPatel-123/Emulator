@@ -25,3 +25,8 @@ test("unrelated doctor sees no patient records",()=>{
   assert.equal(view(s,user('doctor2')).records.length,0)
 })
 
+test("patients cannot read unreviewed report text",()=>{
+ const {s,patient}=scenario()
+  assert.equal(view(s,patient).reports.length,0)
+})
+
