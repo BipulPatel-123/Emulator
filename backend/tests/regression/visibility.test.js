@@ -51,3 +51,8 @@ test("pharmacist can see prescription but not consultation notes",()=>{
   assert.equal(v.records.length,0)
 })
 
+test("lab role cannot see private consultation notes",()=>{
+ const {s,user}=scenario()
+  assert.equal(view(s,user('lab')).records.length,0)
+})
+
