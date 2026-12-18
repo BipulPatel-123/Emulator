@@ -28,3 +28,8 @@ test("patient cannot book two doctors in the same slot",()=>{
   assert.throws(()=>act(s,patient,'book',{doctor:user('doctor2').id,slot:appointment.slot}),{status:409})
 })
 
+test("doctor cannot create a follow-up without patient history",()=>{
+ const {s,doctor,inputs}=scenario()
+  assert.throws(()=>act(s,doctor,'book',inputs.book),{status:403})
+})
+
