@@ -133,3 +133,8 @@ test("patient cannot perform bill",()=>{
   assert.throws(()=>act(s,user("patient"),"bill",inputs["bill"]),{status:403})
 })
 
+test("pharmacist cannot perform bill",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("pharmacist"),"bill",inputs["bill"]),{status:403})
+})
+
