@@ -20,3 +20,8 @@ test("unrelated patient sees no consultation notes",()=>{
   assert.equal(view(s,other).records.length,0)
 })
 
+test("unrelated doctor sees no patient records",()=>{
+ const {s,user}=scenario()
+  assert.equal(view(s,user('doctor2')).records.length,0)
+})
+
