@@ -23,3 +23,8 @@ test("draft remains hidden from patient until doctor approval",()=>{
   assert.equal(view(s,patient).reports.length,0)
 })
 
+test("report ready for review cannot be advanced again by lab",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user('lab'),'progress',inputs.progress),{status:409})
+})
+
