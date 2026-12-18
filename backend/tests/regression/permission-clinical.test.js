@@ -143,3 +143,8 @@ test("receptionist cannot perform review",()=>{
   assert.throws(()=>act(s,user("receptionist"),"review",inputs["review"]),{status:403})
 })
 
+test("pharmacist cannot perform review",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("pharmacist"),"review",inputs["review"]),{status:403})
+})
+
