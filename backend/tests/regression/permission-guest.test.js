@@ -63,3 +63,8 @@ test("guest cannot perform bill",()=>{
   assert.throws(()=>act(s,null,"bill",inputs["bill"]),{status:401})
 })
 
+test("guest cannot perform hours",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"hours",inputs["hours"]),{status:401})
+})
+
