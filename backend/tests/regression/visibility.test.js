@@ -37,3 +37,10 @@ test("doctor state excludes raw private PDF bytes",()=>{
   assert.ok(!Object.hasOwn(r,'file'))
 })
 
+test("admin view hides clinical report transcription",()=>{
+ const {s,user}=scenario()
+  const r=view(s,user('admin')).reports[0]
+  assert.equal(r.text,undefined)
+  assert.equal(r.summary,undefined)
+})
+
