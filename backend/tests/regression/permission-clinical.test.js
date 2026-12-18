@@ -23,3 +23,8 @@ test("pharmacist cannot perform hours",()=>{
   assert.throws(()=>act(s,user("pharmacist"),"hours",inputs["hours"]),{status:403})
 })
 
+test("lab cannot perform hours",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("lab"),"hours",inputs["hours"]),{status:403})
+})
+
