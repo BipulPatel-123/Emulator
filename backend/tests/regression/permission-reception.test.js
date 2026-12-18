@@ -28,3 +28,8 @@ test("doctor cannot perform emergency",()=>{
   assert.throws(()=>act(s,user("doctor"),"emergency",inputs["emergency"]),{status:403})
 })
 
+test("patient cannot perform emergency",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("patient"),"emergency",inputs["emergency"]),{status:403})
+})
+
