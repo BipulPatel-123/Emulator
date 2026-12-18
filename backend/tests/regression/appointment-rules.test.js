@@ -64,3 +64,8 @@ test("cancelling releases the slot for another patient",()=>{
   assert.equal(s.appointments.filter(a=>a.active).length,1)
 })
 
+test("patient cannot assign queue priority",()=>{
+ const {s,patient,appointment}=scenario()
+  assert.throws(()=>act(s,patient,'status',{id:appointment.id,status:'Priority'}),{status:403})
+})
+
