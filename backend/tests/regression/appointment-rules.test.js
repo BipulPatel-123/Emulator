@@ -8,3 +8,8 @@ test("patient cannot cancel another patient's appointment",()=>{
   assert.throws(()=>act(s,other,'status',{id:appointment.id,status:'Cancelled'}),{status:403})
 })
 
+test("patient cannot accept their own appointment",()=>{
+ const {s,user,appointment}=scenario()
+  assert.throws(()=>act(s,user('patient'),'status',{id:appointment.id,status:'Accepted'}),{status:403})
+})
+
