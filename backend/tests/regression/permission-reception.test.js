@@ -83,3 +83,8 @@ test("lab cannot perform admit",()=>{
   assert.throws(()=>act(s,user("lab"),"admit",inputs["admit"]),{status:403})
 })
 
+test("doctor cannot perform confirm",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user("doctor"),"confirm",inputs["confirm"]),{status:403})
+})
+
