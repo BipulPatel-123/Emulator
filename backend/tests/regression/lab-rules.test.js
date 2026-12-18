@@ -15,3 +15,11 @@ test("reviewed report is available to its patient",()=>{
   assert.equal(view(s,patient).reports[0].summary,inputs.review.text)
 })
 
+test("draft remains hidden from patient until doctor approval",()=>{
+ const {s,doctor,patient,inputs,report}=scenario()
+  act(s,doctor,'draft',inputs.draft)
+  assert.equal(report.status,'Review')
+  assert.equal(report.draft,inputs.draft.generated)
+  assert.equal(view(s,patient).reports.length,0)
+})
+
