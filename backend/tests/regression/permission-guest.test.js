@@ -128,3 +128,8 @@ test("guest cannot perform book",()=>{
   assert.throws(()=>act(s,null,"book",inputs["book"]),{status:401})
 })
 
+test("guest cannot perform move",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"move",inputs["move"]),{status:401})
+})
+
