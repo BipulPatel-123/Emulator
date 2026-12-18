@@ -15,3 +15,8 @@ test("patient view omits another patient's invoices",()=>{
   assert.ok(!view(s,patient).bills.some(b=>b.id===bill.id))
 })
 
+test("unrelated patient sees no consultation notes",()=>{
+ const {s,other}=scenario()
+  assert.equal(view(s,other).records.length,0)
+})
+
