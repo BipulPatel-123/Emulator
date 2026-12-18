@@ -48,3 +48,8 @@ test("guest cannot perform admit",()=>{
   assert.throws(()=>act(s,null,"admit",inputs["admit"]),{status:401})
 })
 
+test("guest cannot perform confirm",()=>{
+ const {s,inputs}=scenario()
+  assert.throws(()=>act(s,null,"confirm",inputs["confirm"]),{status:401})
+})
+
