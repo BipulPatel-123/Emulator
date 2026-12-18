@@ -14,3 +14,8 @@ test("expired inventory cannot be sold",()=>{
   assert.throws(()=>act(s,user('pharmacist'),'sell',inputs.sell),{status:409})
 })
 
+test("medicine creation rejects negative stock",()=>{
+ const {s,user,inputs}=scenario()
+  assert.throws(()=>act(s,user('pharmacist'),'medicine',{...inputs.medicine,stock:'-1'}),{status:400})
+})
+
