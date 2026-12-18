@@ -95,3 +95,8 @@ test("doctor cannot record consultation after appointment completion",()=>{
   assert.throws(()=>act(s,doctor,'record',inputs.record),{status:403})
 })
 
+test("doctor hours must have an increasing range",()=>{
+ const {s,doctor}=scenario()
+  assert.throws(()=>act(s,doctor,'hours',{start:'18',end:'10'}),{status:400})
+})
+
