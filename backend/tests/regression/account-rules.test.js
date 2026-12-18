@@ -23,3 +23,9 @@ test("admin cannot disable the currently signed-in account",()=>{
   assert.throws(()=>act(s,user('admin'),'toggle',{id:user('admin').id}),{status:403})
 })
 
+test("reception-created account stays patient even when body requests admin",()=>{
+ const {s,user,inputs}=scenario()
+  act(s,user('receptionist'),'create',{...inputs.create,role:'admin'})
+  assert.equal(s.users.find(u=>u.email===inputs.create.email).role,'patient')
+})
+
