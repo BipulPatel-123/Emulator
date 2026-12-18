@@ -29,3 +29,9 @@ test("sale creates stock transaction and invoice",()=>{
   assert.equal(s.bills.at(-1).patient,patient.id)
 })
 
+test("removed stock cannot be edited through normal inventory update",()=>{
+ const {s,user,inputs}=scenario()
+  act(s,user('pharmacist'),'remove',inputs.remove)
+  assert.throws(()=>act(s,user('pharmacist'),'medicine',inputs.medicine),{status:403})
+})
+
